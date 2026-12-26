@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Greenshields fundamental diagram</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="175.0" y1="44" x2="175.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="310.7" x2="700" y2="310.7" stroke="#e3e3e3"/>
+<text x="175.0" y="382" text-anchor="middle" fill="#444">20</text>
+<text x="62" y="314.7" text-anchor="end" fill="#444">0.6</text>
+<line x1="280.0" y1="44" x2="280.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="257.3" x2="700" y2="257.3" stroke="#e3e3e3"/>
+<text x="280.0" y="382" text-anchor="middle" fill="#444">40</text>
+<text x="62" y="261.3" text-anchor="end" fill="#444">1.2</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">60</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">1.8</text>
+<line x1="490.0" y1="44" x2="490.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="150.7" x2="700" y2="150.7" stroke="#e3e3e3"/>
+<text x="490.0" y="382" text-anchor="middle" fill="#444">80</text>
+<text x="62" y="154.7" text-anchor="end" fill="#444">2.4</text>
+<line x1="595.0" y1="44" x2="595.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="97.3" x2="700" y2="97.3" stroke="#e3e3e3"/>
+<text x="595.0" y="382" text-anchor="middle" fill="#444">100</text>
+<text x="62" y="101.3" text-anchor="end" fill="#444">3</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">120</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">3.6</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">density k (veh/km)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">flow q (1000 veh/h)</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#666" stroke-dasharray="5 4"/>
+<text x="389.0" y="356" fill="#444">capacity at kj / 2</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,364.0 75.2,355.2 80.5,346.5 85.8,338.0 91.0,329.6 96.2,321.4 101.5,313.3 106.8,305.4 112.0,297.6 117.2,290.0 122.5,282.5 127.8,275.2 133.0,268.0 138.2,261.0 143.5,254.1 148.8,247.3 154.0,240.7 159.2,234.3 164.5,228.0 169.8,221.9 175.0,215.9 180.2,210.0 185.5,204.3 190.8,198.7 196.0,193.3 201.2,188.1 206.5,183.0 211.8,178.0 217.0,173.2 222.2,168.5 227.5,164.0 232.8,159.6 238.0,155.4 243.2,151.3 248.5,147.4 253.8,143.6 259.0,140.0 264.2,136.5 269.5,133.2 274.8,130.0 280.0,127.0 285.2,124.1 290.5,121.3 295.8,118.7 301.0,116.3 306.2,114.0 311.5,111.9 316.8,109.9 322.0,108.0 327.2,106.3 332.5,104.7 337.8,103.3 343.0,102.1 348.2,101.0 353.5,100.0 358.8,99.2 364.0,98.5 369.2,98.0 374.5,97.6 379.8,97.4 385.0,97.3 390.2,97.4 395.5,97.6 400.8,98.0 406.0,98.5 411.2,99.2 416.5,100.0 421.8,101.0 427.0,102.1 432.2,103.3 437.5,104.7 442.8,106.3 448.0,108.0 453.2,109.9 458.5,111.9 463.8,114.0 469.0,116.3 474.3,118.7 479.5,121.3 484.8,124.1 490.0,127.0 495.2,130.0 500.5,133.2 505.8,136.5 511.0,140.0 516.2,143.6 521.5,147.4 526.8,151.3 532.0,155.4 537.2,159.6 542.5,164.0 547.8,168.5 553.0,173.2 558.2,178.0 563.5,183.0 568.8,188.1 574.0,193.3 579.2,198.7 584.5,204.3 589.8,210.0 595.0,215.9 600.2,221.9 605.5,228.0 610.8,234.3 616.0,240.7 621.2,247.3 626.5,254.1 631.8,261.0 637.0,268.0 642.2,275.2 647.5,282.5 652.8,290.0 658.0,297.6 663.2,305.4 668.5,313.3 673.8,321.4 679.0,329.6 684.2,338.0 689.5,346.5 694.8,355.2 700.0,364.0 "/>
+<circle cx="122.5" cy="282.5" r="3.5" fill="#d62728"/>
+<circle cx="175.0" cy="215.9" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="164.0" r="3.5" fill="#d62728"/>
+<circle cx="280.0" cy="127.0" r="3.5" fill="#d62728"/>
+<circle cx="332.5" cy="104.7" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="97.3" r="3.5" fill="#d62728"/>
+<circle cx="437.5" cy="104.7" r="3.5" fill="#d62728"/>
+<circle cx="490.0" cy="127.0" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="164.0" r="3.5" fill="#d62728"/>
+<circle cx="595.0" cy="215.9" r="3.5" fill="#d62728"/>
+<circle cx="647.5" cy="282.5" r="3.5" fill="#d62728"/>
+</g>
+<rect x="470" y="48" width="224" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#1f77b4" stroke-width="2"/><text x="498" y="64" fill="#222">q = vf k (1 - k / kj)</text>
+<circle cx="484" cy="78" r="4" fill="#d62728"/><text x="498" y="82" fill="#222">lwr_godunov, uniform road</text>
+</svg>
