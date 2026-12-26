@@ -2,15 +2,46 @@
 
 Civil and traffic engineering in C11: traffic flow, open-channel hydraulics and structural loads on simple frames, each checked against theory.
 
-Plain C11 with only `libm`. Every law, formula or theorem the code relies on is stated in the theory handbook (`docs/theory`) with a figure, the function that implements it and the test that checks it numerically.
+Plain C11 with only `libm`. Every law, formula or theorem the code relies on is stated in the theory handbook ([docs/theory](docs/theory/README.md)) with a figure, the function that implements it and the test that checks it numerically.
 
-## Status
+## Models
 
-Work in progress. The first model and the theory handbook skeleton come in M1.
+### The LWR traffic flow model
+
+Vehicles are conserved, and the flow depends on the local density: with the Greenshields relation $q = v_f k (1 - k / k_j)$ the road carries at most $v_f k_j / 4$ vehicles per hour, at half the jam density. Where light traffic runs into dense traffic the density jumps at a shock that moves at $s = (q_2 - q_1) / (k_2 - k_1)$, backwards at the end of a growing queue; where a queue is released it spreads out in a fan. `lwr_godunov` solves the conservation law with the Godunov scheme (the cell transmission model: the flux between two cells is the smaller of the upstream demand and the downstream supply, `godunov_flux`), and the tests compare it with the fundamental diagram, the shock speed and the fan ([src/lwr.c](src/lwr.c), theory in [docs/theory/01-lwr.md](docs/theory/01-lwr.md)).
+
+![Shock position against time](docs/theory/figures/shock.svg)
+
+![A queue released at a green light, 0.08 h later](docs/theory/figures/fan.svg)
+
+What `make test` compares with theory (measured on the current code; $v_f$ = 100 km/h, $k_j$ = 120 veh/km, a 20 km road):
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Fundamental diagram at 1201 densities; capacity | exact; 3000 veh/h at 60 veh/km | $v_f k (1 - k / k_j)$; $v_f k_j / 4$ at $k_j / 2$ | 10⁻¹² |
+| Wave speed | within 6.6 × 10⁻¹² of $v_f$ | $v_f (1 - 2k / k_j)$ | 10⁻⁶ of $v_f$ |
+| Uniform roads at 15, 60, 100 veh/km | stay uniform; flow through both ends within 1.6 × 10⁻¹⁵ | $q(k)$ | 10⁻¹² |
+| Shock speed, 20 → 60, 30 → 110, 50 → 100 veh/km on 400, 800, 1600 cells | 33.33321, −16.66715, −25.00002 km/h on 400 cells; at most 2.9 × 10⁻⁵ relative off | $(q_2 - q_1) / (k_2 - k_1)$ = 33.33333, −16.66667, −25 km/h | 1 % |
+| Shock position | within 0.084 cells | $x_0 + s t$ | 3 cells |
+| Vehicles conserved | to 7.1 × 10⁻¹⁶ (shocks), 1.3 × 10⁻¹⁵ (fan) | initial count + entering − leaving | 10⁻¹⁰, 10⁻¹² |
+| Queue released at a green light: $L^1$ difference from the fan | 4.1 × 10⁻³, 2.3 × 10⁻³, 1.3 × 10⁻³ on 400, 800, 1600 cells | $(k_j / 2)(1 - (x - x_0) / (v_f t))$ | 1 %, shrinking |
+| Bad input | 10 of 10 refused, 1 of 1 good run solved | refused | exact |
+
+## Running
+
+```sh
+make               # build the tests and the figure generator
+make test          # the models against theory (under a second)
+make check         # build, tests and the theory handbook check
+make theory-figs   # regenerate docs/theory/figures and values.md
+make theory-check  # docs/theory against the code
+```
+
+Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard library only).
 
 ## Planned models
 
-Civil and traffic engineering: LWR traffic flow model, Car-following model, Signal timing and Webster's formula, Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Car-following model, Signal timing and Webster's formula, Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 

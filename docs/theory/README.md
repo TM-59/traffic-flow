@@ -1,0 +1,49 @@
+# Theory handbook
+
+Why the models are correct, from the repository alone: every law and formula the code relies on, each stated in Markdown **with a figure**, its assumptions, a derivation outline or a reference, the place in the code that implements it, and the test that checks it numerically within a stated tolerance.
+
+- Conventions: traffic units; $x$ is the position along a road in km, increasing in the direction of travel, $t$ the time in h, $k(x, t)$ the density in vehicles per km, $q$ the flow in vehicles per h and $v = q / k$ the speed in km/h. "Upstream" is smaller $x$. The test road has a free-flow speed $v_f = 100$ km/h and a jam density $k_j = 120$ veh/km.
+- The reference values are the closed forms of the LWR theory, written out in the tests independently of `src/lwr.c`.
+- Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
+- `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
+
+## Pages
+
+1. [The LWR traffic flow model](01-lwr.md) — the Greenshields fundamental diagram, shock waves at the back of a queue and the fan of a queue discharging at a green light
+
+## How the pieces depend on each other
+
+```mermaid
+flowchart TD
+    S01["S01 Greenshields: q = vf k (1 - k/kj), capacity vf kj / 4 at kj / 2"] --> S02["S02 shock speed: s = (q2 - q1) / (k2 - k1)"]
+    S01 --> S03["S03 rarefaction fan: k = (kj/2)(1 - x/(vf t))"]
+```
+
+## Coverage: statement → page → figure → code → test
+
+| ID | Statement | Page | Figure | Code | Test |
+|---|---|---|---|---|---|
+| S01 | With the Greenshields relation $v = v_f (1 - k / k_j)$ the flow is $q(k) = v_f k (1 - k / k_j)$, zero at $k = 0$ and $k = k_j$, with the capacity $q_\text{max} = v_f k_j / 4$ at the critical density $k_c = k_j / 2$; a disturbance travels at the wave speed $q'(k) = v_f (1 - 2k / k_j)$; a uniform road stays uniform and carries $q(k)$ | [1](01-lwr.md) | `figures/fundamental.svg` | `src/lwr.c#greenshields_flow`, `src/lwr.c#greenshields_wave` | `tests/test_lwr.c#test_fundamental_diagram` |
+| S02 | Where a lighter upstream density $k_1$ meets a heavier downstream density $k_2 > k_1$, the density jumps at a shock that moves at $s = (q_2 - q_1) / (k_2 - k_1)$, which for Greenshields is $v_f (1 - (k_1 + k_2) / k_j)$; the number of vehicles changes only by what crosses the ends of the road | [1](01-lwr.md) | `figures/shock.svg` | `src/lwr.c#lwr_godunov`, `src/lwr.c#godunov_flux` | `tests/test_lwr.c#test_shock_speed`, `tests/test_lwr.c#test_rejects_bad_input` |
+| S03 | Where a heavier upstream density meets a lighter downstream one, the density spreads in a fan of characteristics; for a queue at jam density released at $x_0$ at $t = 0$ (a light turning green), $k = (k_j / 2)(1 - (x - x_0) / (v_f t))$ for $\lvert x - x_0 \rvert < v_f t$, and no shock forms | [1](01-lwr.md) | `figures/fan.svg` | `src/lwr.c#lwr_godunov`, `src/lwr.c#godunov_flux` | `tests/test_lwr.c#test_rarefaction_fan` |
+
+## Checks and tolerances
+
+The road is 20 km long and divided into $n$ equal cells; the simulation steps with a Courant number of 0.9, $\Delta t = 0.9\, \Delta x / v_f$ (shortened so that each call ends exactly at its time). Every simulation starts from outputs filled with NaN, a value that is not a number counts as a failure, and the largest error over a set of values keeps a NaN.
+
+| Test | What is compared | Tolerance |
+|---|---|---|
+| `test_fundamental_diagram` | `greenshields_flow` against $v_f k (1 - k / k_j)$ written out in the test at 1201 densities from 0 to $k_j$; the largest flow over 12001 densities against $v_f k_j / 4$ and its density against $k_j / 2$; `greenshields_wave` against a central difference of the written-out flow at the same 1201 densities; uniform roads at 15, 60 and 100 veh/km on 200 cells for 0.1 h: every cell against the initial density and the vehicles entering and leaving against $q(k)\, t$; all 3 solved | 10⁻¹² relative; 10⁻¹² relative and within one grid step; 10⁻⁶ of $v_f$; 10⁻¹² relative |
+| `test_shock_speed` | three shocks starting at 10 km (20 → 60, 30 → 110 and 50 → 100 veh/km, speeds 33.333, −16.667 and −25 km/h) on 400, 800 and 1600 cells: the speed fitted by least squares to the position where $k$ crosses $(k_1 + k_2) / 2$ at 91 times from 0.02 h to 0.2 h, against $(q_2 - q_1) / (k_2 - k_1)$; that position against $x_0 + s t$ (with $x_0$ = 10 km) at every time; the vehicles on the road against the initial count plus those entering minus those leaving; all 91 crossings found on all 9 runs | 1 % relative (the Issue's bound); 3 cells; 10⁻¹⁰ relative |
+| `test_rarefaction_fan` | a queue at jam density on the first 10 km of an empty road, released at $t = 0$, on 400, 800 and 1600 cells at 0.08 h: the $L^1$ difference from the fan $k = (k_j / 2)(1 - (x - 10) / (v_f t))$ over the road, divided by $k_j \cdot 2 v_f t$ (the density jump times the fan width); the change of that error with refinement; the vehicle count; all 3 solved | 1 %; strictly shrinking; 10⁻¹² relative |
+| `test_rejects_bad_input` | `lwr_godunov` with no cell, a zero cell length, a negative time, a Courant number of 0 and of 1.5, a zero free-flow speed, a NaN jam density, a density below 0 and above $k_j$ in one cell and no density array returns $-1$ (10 bad calls), while a good run is solved | exact |
+
+The 1 % bound on the shock speed is the one set in the Issue. The fitted speed is an average over a shock that travels between 3.0 and 6.0 km during the fitted times, that is between 60 and 480 cells; the shock profile of a first-order scheme spreads over a few cells but keeps its shape, so its crossing position moves at the shock speed up to a bounded offset, and a fit over this distance is expected to be far inside 1 %. A frozen step, the result of a scheme that admits a stationary expansion shock, would leave an $L^1$ difference of 25 % in the fan test, far outside its 1 % bound.
+
+## Public functions that state no law
+
+These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
+
+| Function | What it is |
+|---|---|
+| `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
