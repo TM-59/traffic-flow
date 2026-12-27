@@ -1,8 +1,10 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every density and flow is computed by src/lwr.c; nothing is drawn by hand. */
+ * The figures of docs/theory/01-lwr.md are here, those of the other pages in tests/figs_<model>.c.
+ * Every value is computed by the models of src/; nothing is drawn by hand. */
 #include "../src/lwr.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -13,9 +15,9 @@ static const Greenshields road = {100.0, 120.0};
 static const double LENGTH = 20.0, X0 = 10.0, CFL = 0.9;
 
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -53,7 +55,7 @@ static int fundamental(void)
                    {"lwr_godunov, uniform road", dk, dq, 11, "#d62728", SVG_DOTS}};
     Chart ch = {"Greenshields fundamental diagram", "density k (veh/km)", "flow q (1000 veh/h)", 0, 120,
                 0, 3.6, "capacity at kj / 2", 60, 6};
-    return svg_plot(path("fundamental.svg"), &ch, s, 2);
+    return svg_plot(fig_path("fundamental.svg"), &ch, s, 2);
 }
 
 /* S02: the crossing position of three shocks every 0.01 h. */
@@ -108,7 +110,7 @@ static int shock(void)
     }
     Chart ch = {"Shock position against time", "time t (h)", "position x (km)", 0, 0.2, 0, 32, NULL,
                 0, 4};
-    return svg_plot(path("shock.svg"), &ch, s, 6);
+    return svg_plot(fig_path("shock.svg"), &ch, s, 6);
 }
 
 /* S03: the density of a queue released at a green light, and the L1 difference on three grids. */
@@ -154,7 +156,7 @@ static int fan(void)
                    {"lwr_godunov, 400 cells", px, py, N / 4, "#d62728", SVG_DOTS}};
     Chart ch = {"A queue released at a green light, 0.08 h later", "position x (km)",
                 "density k (veh/km)", 0, 20, 0, 140, "stop line", X0, 7};
-    return svg_plot(path("fan.svg"), &ch, s, 2);
+    return svg_plot(fig_path("fan.svg"), &ch, s, 2);
 }
 
 int main(int argc, char **argv)
@@ -164,7 +166,7 @@ int main(int argc, char **argv)
         return 2;
     }
     snprintf(dir, sizeof dir, "%s", argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         return 1;
     }
