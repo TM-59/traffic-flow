@@ -12,6 +12,9 @@ Why the models are correct, from the repository alone: every law and formula the
 1. [The LWR traffic flow model](01-lwr.md) — the Greenshields fundamental diagram, shock waves at the back of a queue and the fan of a queue discharging at a green light
 2. [Car following: the intelligent driver model](02-car-following.md) — the gap at which cars of equal speed follow each other, and how a small deviation from it decays
 3. [Signal timing and Webster's cycle length](03-signal-timing.md) — the delay of even arrivals at a red light, and the cycle length of least delay
+4. [Open-channel flow and Manning's equation](04-open-channel.md) — the depth at which friction balances the slope, and how far a dam is felt upstream
+5. [The hydraulic jump](05-hydraulic-jump.md) — how deep the water is behind a jump, and how much energy the jump destroys
+6. [Flood routing by the Muskingum method](06-flood-routing.md) — how much lower and later a flood arrives downstream
 
 ## How the pieces depend on each other
 
@@ -23,6 +26,10 @@ flowchart TD
     S04 --> S05["S05 small deviations decay at two rates"]
     S03 --> S06["S06 uniform delay C (1 - g/C)^2 / (2 (1 - q/s))"]
     S06 --> S07["S07 Webster: least delay near C0 = (1.5 L + 5) / (1 - Y)"]
+    S08["S08 Manning: one normal depth for every flow"] --> S09["S09 backwater: dy/dx = (S - Sf) / (1 - Fr^2)"]
+    S10["S10 Belanger: y2 / y1 = (sqrt(1 + 8 Fr^2) - 1) / 2"] --> S11["S11 energy lost: (y2 - y1)^3 / (4 y1 y2)"]
+    S09 -.->|"ends where Fr reaches 1"| S10
+    S12["S12 storage K (x I + (1 - x) O): peak of the routed flood"] --> S13["S13 sine inflow: reduced by g(omega)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -36,6 +43,12 @@ flowchart TD
 | S05 | A small deviation of the gap obeys $\ddot y + g \dot y + w y = 0$ with $g, w > 0$ from the partial derivatives of the acceleration | [2](02-car-following.md) | `figures/idm-decay.svg` | `src/idm.c#idm_decay` | `tests/test_idm.c#test_idm_decay` |
 | S06 | Even arrivals of flow $q$ at a signal of cycle $C$, green $g$ and saturation flow $s$ are delayed by $C (1 - g / C)^2 / (2 (1 - q / s))$ on average when the green clears the queue | [3](03-signal-timing.md) | `figures/signal-delay.svg` | `src/signal.c#uniform_delay`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_uniform_delay`, `tests/test_signal.c#test_always_green` |
 | S07 | The delay of random arrivals is least near $C_0 = (1.5 L + 5) / (1 - Y)$, and flat around it | [3](03-signal-timing.md) | `figures/webster.svg` | `src/signal.c#webster_cycle`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_webster_cycle` |
+| S08 | Uniform flow carries $Q = \frac{1}{n} A (A/P)^{2/3} \sqrt S$, which fixes one normal depth | [4](04-open-channel.md) | `figures/channel-depth.svg` | `src/channel.c#manning_flow`, `src/channel.c#normal_depth` | `tests/test_channel.c#test_normal_depth` |
+| S09 | The depth follows $dy/dx = (S - S_f) / (1 - \mathrm{Fr}^2)$ and decays to the normal one over the length $\ell$ upstream | [4](04-open-channel.md) | `figures/backwater.svg` | `src/channel.c#depth_upstream`, `src/channel.c#froude_number` | `tests/test_channel.c#test_backwater_decay`, `tests/test_channel.c#test_backwater_distance` |
+| S10 | Behind a jump $y_2 / y_1 = \frac{1}{2} (\sqrt{1 + 8\, \mathrm{Fr}_1^2} - 1)$ | [5](05-hydraulic-jump.md) | `figures/jump-momentum.svg` | `src/jump.c#conjugate_depth`, `src/jump.c#momentum_function`, `src/jump.c#belanger_ratio` | `tests/test_jump.c#test_conjugate_depth` |
+| S11 | The jump loses the specific energy $(y_2 - y_1)^3 / (4 y_1 y_2)$ | [5](05-hydraulic-jump.md) | `figures/jump-loss.svg` | `src/jump.c#specific_energy` | `tests/test_jump.c#test_energy_loss` |
+| S12 | A reach that stores $K [x I + (1 - x) O]$ passes a flood on by a three-term recursion; its peak follows from an exact solution | [6](06-flood-routing.md) | `figures/flood-routing.svg` | `src/muskingum.c#muskingum_coefficients`, `src/muskingum.c#muskingum_route`, `src/muskingum.c#muskingum_storage` | `tests/test_muskingum.c#test_peak_attenuation`, `tests/test_muskingum.c#test_volume` |
+| S13 | A periodic inflow is reduced by $\sqrt{(1 + (Kx\omega)^2) / (1 + (K(1 - x)\omega)^2)}$ | [6](06-flood-routing.md) | `figures/flood-gain.svg` | `src/muskingum.c#muskingum_gain` | `tests/test_muskingum.c#test_sine_gain` |
 
 ## Checks and tolerances
 
@@ -57,6 +70,17 @@ The 1 % bound on the shock speed is the one set in the Issue. The fitted speed i
 | `test_always_green` | random arrivals, no red, $x = 0.3, 0.6, 0.8$, 4 × 10⁶ vehicles: the mean delay against the M/D/1 wait $x / (2s(1 - x))$ | 2 % |
 | `test_webster_cycle` | five intersections, cycles from $C_0 / 2$ to $2 C_0$ in steps of $C_0 / 20$, 200000 vehicles per approach: the cycle of least delay; the delay at $C_0$ over the least; `webster_cycle` against the formula | $0.6\,C_0$ to $1.5\,C_0$; at most 10 % more; 10⁻¹² relative |
 | `test_signal_refuses` | greens, flows, cycles and counts outside their range return NaN | exact |
+| `test_normal_depth` | 500 random channels: the flow at the computed depth against the given one; 500 triangular and 500 very wide ones against their closed forms | 10⁻¹² relative; 10⁻⁵ for the wide ones |
+| `test_backwater_decay` | random channels with $\mathrm{Fr} < 0.8$: the decay of a difference of $10^{-6} y_n$ over $\ell$ against $1/e$ | 10⁻⁴ relative; at least 200 channels |
+| `test_backwater_distance` | two dams: the integral of $(1 - \mathrm{Fr}^2) / (S - S_f)$ between the depths at 0 and 3 km against 3 km | 10⁻⁶ relative |
+| `test_channel_refuses` | channels without width, slope or roughness, no flow, supercritical flow return NaN | exact |
+| `test_conjugate_depth` | 1000 jumps, Froude numbers 1.1 to 20: the root of the momentum function against the equation; the force on the water against its change of momentum; the conjugate of the conjugate | 10⁻¹² relative; 10⁻¹¹ |
+| `test_energy_loss` | the same: the difference of the specific energies against $(y_2 - y_1)^3 / (4 y_1 y_2)$, and its sign; $\mathrm{Fr} = 3$ by hand | 10⁻¹² of $E_1$; rounding |
+| `test_jump_refuses` | no flow or depth returns NaN; no jump at the critical depth | exact; 10⁻⁶ |
+| `test_peak_attenuation` | five floods and reaches: the attenuation of the peak against the exact solution; the error at $\Delta t = 0.1$ h over that at 0.05 h | 10⁻³ relative; $4 \pm 0.1$ |
+| `test_volume` | 200 random inflows of 200 steps: the change of storage against inflow minus outflow; the sum of the coefficients | 10⁻¹² of the volume; 10⁻¹⁴ |
+| `test_sine_gain` | 100 random reaches: the amplitude of the routed sine against the frequency response of the recursion; `muskingum_gain`; no reduction for $x = 1/2$ | 10⁻¹⁰; 10⁻¹⁴ |
+| `test_muskingum_refuses` | travel times, weights and steps outside their range; the signs of the coefficients | exact |
 
 ## Public functions that state no law
 

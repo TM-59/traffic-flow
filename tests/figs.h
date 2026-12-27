@@ -13,5 +13,8 @@ const char *fig_path(const char *name);
 /* One per model, in tests/figs_<model>.c. Returns 0 when every figure was written. */
 int figs_idm(void);
 int figs_signal(void);
+int figs_channel(void);
+int figs_jump(void);
+int figs_muskingum(void);
 
 #endif

@@ -39,6 +39,24 @@ A red light delays even arrivals by $C (1 - g/C)^2 / (2 (1 - q/s))$ on average; 
 
 ![Delay of an intersection against the cycle length](docs/theory/figures/webster.svg)
 
+### Open-channel flow
+
+A river runs at the depth where friction balances the slope. `normal_depth` solves Manning's equation $Q = \frac{1}{n} A (A/P)^{2/3} \sqrt S$ for that depth, and `depth_upstream` follows the water surface behind a dam back to it ([src/channel.c](src/channel.c), theory in [docs/theory/04-open-channel.md](docs/theory/04-open-channel.md)). The computed depths return the flow within 2 × 10⁻¹⁵ for 500 random channels and match the closed form of triangular ones.
+
+![Depth behind a dam](docs/theory/figures/backwater.svg)
+
+### Hydraulic jump
+
+Fast shallow water turns into slow deep water in a jump. `conjugate_depth` finds the depth behind it from the balance of momentum alone ([src/jump.c](src/jump.c), theory in [docs/theory/05-hydraulic-jump.md](docs/theory/05-hydraulic-jump.md)); for 1000 jumps it agrees with the Bélanger equation $y_2/y_1 = \frac{1}{2}(\sqrt{1 + 8\,\mathrm{Fr}^2} - 1)$ within 2 × 10⁻¹⁵, and the lost energy with $(y_2 - y_1)^3 / (4 y_1 y_2)$. At a Froude number of 5.5 the jump destroys 53 % of the specific energy.
+
+![Energy lost in a hydraulic jump](docs/theory/figures/jump-loss.svg)
+
+### Flood routing
+
+A flood arrives lower and later at the end of a river reach. `muskingum_route` computes the outflow from two numbers, the travel time $K$ and a weight $x$ ([src/muskingum.c](src/muskingum.c), theory in [docs/theory/06-flood-routing.md](docs/theory/06-flood-routing.md)). For five reaches the reduction of the peak agrees with the exact solution of the storage equation within 2 × 10⁻⁵, and for sine-shaped inflows the amplitude with the frequency response of the method within 3 × 10⁻¹⁴.
+
+![Inflow and outflow of a flood](docs/theory/figures/flood-routing.svg)
+
 ## Running
 
 ```sh
@@ -53,7 +71,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Civil and traffic engineering: Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 

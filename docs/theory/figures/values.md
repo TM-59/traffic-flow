@@ -31,3 +31,30 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | webster.svg | Y = 0.5, L = 8 s | C0 = 34.0 s with a delay of 12.61 s; least 12.57 s at 37.2 s; shortest possible cycle 16.0 s |
 | webster.svg | Y = 0.6, L = 10 s | C0 = 50.0 s with a delay of 17.92 s; least 18.19 s at 51.6 s; shortest possible cycle 25.0 s |
 | webster.svg | Y = 0.7, L = 10 s | C0 = 66.7 s with a delay of 24.49 s; least 24.39 s at 66.4 s; shortest possible cycle 33.3 s |
+| channel-depth.svg | triangular, z = 2, n = 0.03, S = 0.001 | normal depth 2.8431 m at 20 m3/s, 5.1988 m at 100 m3/s |
+| channel-depth.svg | rectangular, b = 10 m, n = 0.03, S = 0.001 | normal depth 1.6456 m at 20 m3/s, 5.1124 m at 100 m3/s |
+| channel-depth.svg | trapezoidal, b = 10 m, z = 2, n = 0.03, S = 0.001 | normal depth 1.3940 m at 20 m3/s, 3.3338 m at 100 m3/s |
+| backwater.svg | 38.30 m3/s, normal depth 2 m, Froude number 0.350 | 2.063 m and 4.056 m at 2 km, 2.001 m and 2.439 m at 4 km behind dams of 3 m and 6 m |
+| jump-momentum.svg | q = 3 m2/s, Froude number 3 | depth 0.4672 m ahead of the jump, 1.7622 m behind it, ratio 3.7720; critical depth 0.9718 m |
+| jump-loss.svg | Froude number 1.5 | depth ratio 1.6794, 2.20 % of the specific energy lost |
+| jump-loss.svg | Froude number 2.5 | depth ratio 3.0707, 17.52 % of the specific energy lost |
+| jump-loss.svg | Froude number 3.5 | depth ratio 4.4749, 32.90 % of the specific energy lost |
+| jump-loss.svg | Froude number 4.5 | depth ratio 5.8836, 44.48 % of the specific energy lost |
+| jump-loss.svg | Froude number 5.5 | depth ratio 7.2942, 53.00 % of the specific energy lost |
+| jump-loss.svg | Froude number 6.5 | depth ratio 8.7060, 59.39 % of the specific energy lost |
+| jump-loss.svg | Froude number 7.5 | depth ratio 10.1184, 64.32 % of the specific energy lost |
+| jump-loss.svg | Froude number 8.5 | depth ratio 11.5312, 68.21 % of the specific energy lost |
+| jump-loss.svg | Froude number 9.5 | depth ratio 12.9443, 71.35 % of the specific energy lost |
+| flood-routing.svg | K = 12 h, x = 0.0 | peak 88.02 m3/s after 38.2 h; inflow peak 100 m3/s after 24 h |
+| flood-routing.svg | K = 12 h, x = 0.2 | peak 91.69 m3/s after 37.9 h; inflow peak 100 m3/s after 24 h |
+| flood-routing.svg | K = 12 h, x = 0.5 | peak 98.32 m3/s after 36.2 h; inflow peak 100 m3/s after 24 h |
+| flood-gain.svg | omega K = 0.5, x = 0.2 | factor 0.93311, amplitude of the routed sine 0.93311 |
+| flood-gain.svg | omega K = 1.5, x = 0.2 | factor 0.66837, amplitude of the routed sine 0.66837 |
+| flood-gain.svg | omega K = 2.5, x = 0.2 | factor 0.50000, amplitude of the routed sine 0.49999 |
+| flood-gain.svg | omega K = 3.5, x = 0.2 | factor 0.41055, amplitude of the routed sine 0.41055 |
+| flood-gain.svg | omega K = 4.5, x = 0.2 | factor 0.36008, amplitude of the routed sine 0.36007 |
+| flood-gain.svg | omega K = 5.5, x = 0.2 | factor 0.32946, amplitude of the routed sine 0.32946 |
+| flood-gain.svg | omega K = 6.5, x = 0.2 | factor 0.30973, amplitude of the routed sine 0.30973 |
+| flood-gain.svg | omega K = 7.5, x = 0.2 | factor 0.29637, amplitude of the routed sine 0.29637 |
+| flood-gain.svg | omega K = 8.5, x = 0.2 | factor 0.28696, amplitude of the routed sine 0.28696 |
+| flood-gain.svg | omega K = 9.5, x = 0.2 | factor 0.28010, amplitude of the routed sine 0.28010 |
