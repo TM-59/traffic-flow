@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
-<rect width="720" height="420" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="sans-serif" font-size="12">
+<rect width="720" height="490" fill="#ffffff"/>
 <text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Shock position against time</text>
 <line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
 <line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
@@ -93,11 +93,11 @@
 <circle cx="668.5" cy="311.5" r="3.5" fill="#d62728"/>
 <circle cx="700.0" cy="314.0" r="3.5" fill="#d62728"/>
 </g>
-<rect x="470" y="48" width="224" height="116" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
-<line x1="476" y1="60" x2="492" y2="60" stroke="#2ca02c" stroke-width="2"/><text x="498" y="64" fill="#222">x0 + s t</text>
-<circle cx="484" cy="78" r="4" fill="#2ca02c"/><text x="498" y="82" fill="#222">20 -&gt; 60 veh/km</text>
-<line x1="476" y1="96" x2="492" y2="96" stroke="#ff7f0e" stroke-width="2"/><text x="498" y="100" fill="#222">x0 + s t</text>
-<circle cx="484" cy="114" r="4" fill="#ff7f0e"/><text x="498" y="118" fill="#222">30 -&gt; 110 veh/km</text>
-<line x1="476" y1="132" x2="492" y2="132" stroke="#d62728" stroke-width="2"/><text x="498" y="136" fill="#222">x0 + s t</text>
-<circle cx="484" cy="150" r="4" fill="#d62728"/><text x="498" y="154" fill="#222">50 -&gt; 100 veh/km</text>
+<rect x="70" y="420" width="630" height="62" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#2ca02c" stroke-width="2"/><text x="98" y="437" fill="#222">x0 + s t</text>
+<circle cx="399" cy="433" r="4" fill="#2ca02c"/><text x="413" y="437" fill="#222">20 -&gt; 60 veh/km</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#ff7f0e" stroke-width="2"/><text x="98" y="455" fill="#222">x0 + s t</text>
+<circle cx="399" cy="451" r="4" fill="#ff7f0e"/><text x="413" y="455" fill="#222">30 -&gt; 110 veh/km</text>
+<line x1="76" y1="469" x2="92" y2="469" stroke="#d62728" stroke-width="2"/><text x="98" y="473" fill="#222">x0 + s t</text>
+<circle cx="399" cy="469" r="4" fill="#d62728"/><text x="413" y="473" fill="#222">50 -&gt; 100 veh/km</text>
 </svg>

@@ -73,13 +73,14 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         return -1;
     }
     double pw = W - ML - MR, ph = H - MT - MB;
+    int rows = (nseries + 1) / 2, height = H + 18 * rows + 16; /* the legend below the axis label */
 #define PX(v) (ML + ((v) - x0) / (x1 - x0) * pw)
 #define PY(v) (MT + ph - ((v) - y0) / (y1 - y0) * ph)
     fprintf(fp,
             "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" "
             "height=\"%d\" font-family=\"sans-serif\" font-size=\"12\">\n",
-            W, H, W, H);
-    fprintf(fp, "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", W, H);
+            W, height, W, height);
+    fprintf(fp, "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", W, height);
     fprintf(fp, "<text x=\"%d\" y=\"26\" font-size=\"16\" font-weight=\"bold\" fill=\"#222\">",
             ML);
     text(fp, chart->title);
@@ -136,18 +137,18 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         }
     }
     fprintf(fp, "</g>\n");
-    /* Legend in the top-right corner on a white card. */
-    double lx = ML + pw - 230;
+    /* Legend in two columns below the plot, where it cannot cover the data. */
     fprintf(fp,
-            "<rect x=\"%.0f\" y=\"%d\" width=\"224\" height=\"%d\" fill=\"#ffffff\" "
+            "<rect x=\"%d\" y=\"%d\" width=\"%.0f\" height=\"%d\" fill=\"#ffffff\" "
             "fill-opacity=\"0.9\" stroke=\"#ccc\"/>\n",
-            lx, MT + 4, 18 * nseries + 8);
+            ML, H, pw, 18 * rows + 8);
     for (int s = 0; s < nseries; s++) {
-        double ky = MT + 16 + 18 * s;
-        if (series[s].style == SVG_DOTS) {
+        double lx = ML + s % 2 * pw / 2, ky = H + 13 + 18 * (s / 2);
+        if (series[s].style != SVG_LINE) {
             fprintf(fp, "<circle cx=\"%.0f\" cy=\"%.0f\" r=\"4\" fill=\"%s\"/>", lx + 14, ky,
                     series[s].color);
-        } else {
+        }
+        if (series[s].style != SVG_DOTS) {
             fprintf(fp,
                     "<line x1=\"%.0f\" y1=\"%.0f\" x2=\"%.0f\" y2=\"%.0f\" stroke=\"%s\" "
                     "stroke-width=\"2\"/>",
