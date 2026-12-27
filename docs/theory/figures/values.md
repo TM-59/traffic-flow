@@ -9,3 +9,25 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | shock.svg | 30 -> 110 veh/km, 400 cells | s = -16.666667 km/h from (q2 - q1)/(k2 - k1); crossing moved at -16.666667 km/h from 0.02 h to 0.2 h; largest distance from x0 + s t 0.084 cells |
 | shock.svg | 50 -> 100 veh/km, 400 cells | s = -25.000000 km/h from (q2 - q1)/(k2 - k1); crossing moved at -25.000000 km/h from 0.02 h to 0.2 h; largest distance from x0 + s t 0.002 cells |
 | fan.svg | queue at 120 veh/km on the first 10 km released at t = 0, density at 0.08 h | L1 difference from the fan over kj 2 vf t: 4.078e-03, 2.333e-03 and 1.315e-03 on 400, 800 and 1600 cells |
+| idm-gaps.svg | car 1, leader at 20 m/s | gap 60.0 m at the start, 36.4434 m after 160 s (equilibrium 36.4434 m) |
+| idm-gaps.svg | car 2, leader at 20 m/s | gap 25.0 m at the start, 36.4434 m after 160 s (equilibrium 36.4434 m) |
+| idm-gaps.svg | car 3, leader at 20 m/s | gap 45.0 m at the start, 36.4434 m after 160 s (equilibrium 36.4434 m) |
+| idm-gaps.svg | car 4, leader at 20 m/s | gap 30.0 m at the start, 36.4434 m after 160 s (equilibrium 36.4434 m) |
+| idm-gaps.svg | car 5, leader at 20 m/s | gap 70.0 m at the start, 36.4435 m after 160 s (equilibrium 36.4434 m) |
+| idm-decay.svg | 1 m/s | damping and frequency 0.41627 and 0.48195 1/s; integrated deviation within 8.4e-05 of the linear theory |
+| idm-decay.svg | 5 m/s | damping and frequency 0.28209 and 0.25751 1/s; integrated deviation within 2.8e-05 of the linear theory |
+| idm-decay.svg | 15 m/s | rates 0.21771 and 0.24223 1/s; integrated deviation within 7.2e-06 of the linear theory |
+| idm-decay.svg | 30 m/s | rates 0.03193 and 0.18442 1/s; integrated deviation within 2.2e-06 of the linear theory |
+| signal-delay.svg | x = 0.10, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 7.895 s, even arrivals at 200 times the flow 7.946 s, random arrivals 8.984 s |
+| signal-delay.svg | x = 0.20, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 8.333 s, even arrivals at 200 times the flow 8.360 s, random arrivals 9.548 s |
+| signal-delay.svg | x = 0.30, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 8.824 s, even arrivals at 200 times the flow 8.842 s, random arrivals 10.178 s |
+| signal-delay.svg | x = 0.40, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 9.375 s, even arrivals at 200 times the flow 9.393 s, random arrivals 10.898 s |
+| signal-delay.svg | x = 0.50, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 10.000 s, even arrivals at 200 times the flow 10.015 s, random arrivals 11.747 s |
+| signal-delay.svg | x = 0.60, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 10.714 s, even arrivals at 200 times the flow 10.730 s, random arrivals 12.847 s |
+| signal-delay.svg | x = 0.70, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 11.538 s, even arrivals at 200 times the flow 11.551 s, random arrivals 14.543 s |
+| signal-delay.svg | x = 0.80, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 12.500 s, even arrivals at 200 times the flow 12.515 s, random arrivals 17.803 s |
+| signal-delay.svg | x = 0.90, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 13.636 s, even arrivals at 200 times the flow 13.652 s, random arrivals 27.589 s |
+| signal-delay.svg | x = 0.95, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 14.286 s, even arrivals at 200 times the flow 14.296 s, random arrivals 47.762 s |
+| webster.svg | Y = 0.5, L = 8 s | C0 = 34.0 s with a delay of 12.61 s; least 12.57 s at 37.2 s; shortest possible cycle 16.0 s |
+| webster.svg | Y = 0.6, L = 10 s | C0 = 50.0 s with a delay of 17.92 s; least 18.19 s at 51.6 s; shortest possible cycle 25.0 s |
+| webster.svg | Y = 0.7, L = 10 s | C0 = 66.7 s with a delay of 24.49 s; least 24.39 s at 66.4 s; shortest possible cycle 33.3 s |

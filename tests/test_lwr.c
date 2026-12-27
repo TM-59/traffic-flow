@@ -3,6 +3,7 @@
  * independently of src/lwr.c. */
 #include "../src/lwr.h"
 #include "check.h"
+#include "helpers.h"
 
 #include <math.h>
 
@@ -10,12 +11,6 @@ enum { MAXN = 1600, SAMPLES = 91 };
 
 static const Greenshields road = {100.0, 120.0};
 static const double LENGTH = 20.0, X0 = 10.0, CFL = 0.9;
-
-/* The larger of m and d, and NaN when either is NaN (fmax would drop it and let a NaN pass). */
-static double worse(double m, double d)
-{
-    return (isnan(m) || isnan(d)) ? NAN : (d <= m ? m : d);
-}
 
 /* The flow of the test road, written out. */
 static double flow(double k)

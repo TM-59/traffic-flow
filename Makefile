@@ -3,22 +3,24 @@ CFLAGS  ?= -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror
 LDLIBS  += -lm
 PYTHON  ?= python3
 
-MODEL   := src/lwr.c
-HEADERS := src/lwr.h
+MODEL   := $(filter-out src/svg.c,$(wildcard src/*.c))
+HEADERS := $(wildcard src/*.h)
+FIGS    := tests/theory_figs.c $(wildcard tests/figs_*.c)
+TESTS   := $(patsubst tests/%.c,%,$(wildcard tests/test_*.c))
 
 .PHONY: all test check clean theory-figs theory-check
-all: test_lwr theory_figs
+all: $(TESTS) theory_figs
 
-test_lwr: $(MODEL) tests/test_lwr.c $(HEADERS) tests/check.h
-	$(CC) $(CFLAGS) -o $@ $(MODEL) tests/test_lwr.c $(LDLIBS)
+$(TESTS): %: $(MODEL) tests/%.c $(HEADERS) tests/check.h tests/helpers.h
+	$(CC) $(CFLAGS) -o $@ $(MODEL) tests/$@.c $(LDLIBS)
 
 # Unit tests of the models against theory.
-test: test_lwr
-	./test_lwr
+test: $(TESTS)
+	@set -e; for t in $(TESTS); do echo "== $$t"; ./$$t; done
 
 # Regenerates the figures of docs/theory and docs/theory/figures/values.md.
-theory_figs: $(MODEL) src/svg.c tests/theory_figs.c $(HEADERS) src/svg.h
-	$(CC) $(CFLAGS) -o $@ $(MODEL) src/svg.c tests/theory_figs.c $(LDLIBS)
+theory_figs: $(MODEL) src/svg.c $(FIGS) $(HEADERS) tests/figs.h tests/helpers.h
+	$(CC) $(CFLAGS) -o $@ $(MODEL) src/svg.c $(FIGS) $(LDLIBS)
 
 theory-figs: theory_figs
 	mkdir -p docs/theory/figures
@@ -33,4 +35,4 @@ theory-check:
 check: all test theory-check
 
 clean:
-	rm -f test_lwr theory_figs
+	rm -f $(TESTS) theory_figs
