@@ -19,13 +19,13 @@ double idm_acceleration(const Idm *p, double s, double v, double dv);
  * unless 0 <= v < v0. */
 double idm_equilibrium_gap(const Idm *p, double v);
 
-/* The two rates r1, r2 at which a small deviation of the gap from equilibrium at speed v decays
- * behind a leader of constant speed: the deviation is a sum of exp(-r1 t) and exp(-r2 t), or
- * exp(-re t) times a sine of frequency im when they are complex. Returns the number of real rates (2 or 0), storing
- * r1 <= r2 or re, im; -1 for input idm_equilibrium_gap refuses and for v = 0. */
+/* How a small deviation of the gap from equilibrium decays behind a leader of constant speed v.
+ * Returns 2 and stores r1 <= r2 when it is a sum of exp(-r1 t) and exp(-r2 t); returns 0 and stores
+ * the damping r and the frequency f when it is exp(-r t) times a sine of f t. Returns -1 for input
+ * idm_equilibrium_gap refuses and for v = 0. */
 int idm_decay(const Idm *p, double v, double rate[2]);
 
-/* Integrate n cars behind a leader of constant speed vl by the fourth-order Runge-Kutta method:
+/* Integrate n (1 to 256) cars behind a leader of constant speed vl by the fourth-order Runge-Kutta method:
  * steps steps of dt seconds. gap[i] and speed[i] of car i (car 0 follows the leader) are replaced by
  * their final values. Returns 0, or -1 for bad input or when two cars touch. */
 int idm_platoon(const Idm *p, double vl, int n, double dt, long steps, double *gap, double *speed);

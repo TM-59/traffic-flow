@@ -2,7 +2,7 @@
 
 Seen from a bridge, traffic is a density and a flow; seen from the driver's seat it is one car in front and a pedal. The intelligent driver model turns the second view into one equation per car and gives back the first: cars at equal speed keep a gap that depends on the speed only, and that gap is a fundamental diagram. The measured numbers quoted here are printed by `make test` or taken from [figures/values.md](figures/values.md), which `make theory-figs` regenerates.
 
-The parameters used on this page are $v_0 = 120$ km/h, $T = 1.6$ s, $s_0 = 2$ m, $a = 0.73$ m/s², $b = 1.67$ m/s² and $\delta = 4$.
+The parameters used on this page are $v_0 = 120$ km/h, $T = 1.6$ s, $s_0 = 2$ m, $a = 0.73$ m/s², $b = 1.67$ m/s² and $\delta = 4$, the typical values of Table I of the paper cited below.
 
 ## S04 — The equilibrium gap
 
@@ -24,7 +24,7 @@ $$s_e(v) = \frac{s_0 + vT}{\sqrt{1 - (v / v_0)^{\delta}}}.$$
 
 **Code.** `idm_acceleration` and `idm_equilibrium_gap` in `src/idm.c`; `idm_platoon` integrates any number of cars behind a leader of constant speed by the classical fourth-order Runge–Kutta method.
 
-**Check.** `test_idm_acceleration`: 10000 random drivers and situations against the formula, and no acceleration at the equilibrium gap, to $1 \times 10^{-12}$ relative. `test_idm_reaches_equilibrium`: ten cars with random gaps and speeds behind a leader at 2, 10, 20, 25 or 30 m/s are at the closed-form gap within $1 \times 10^{-6}$ m and at its speed within $1 \times 10^{-6}$ m/s after 4000 s. `test_idm_refuses`: bad input is refused.
+**Check.** `test_idm_acceleration`: 10000 random drivers and situations against the formula, and no acceleration at the equilibrium gap, to $1 \times 10^{-12}$ relative. `test_idm_reaches_equilibrium`: ten cars with random gaps and speeds behind a leader at 2, 10, 20, 25 or 30 m/s are at the closed-form gap within $1 \times 10^{-6}$ m and at its speed within $1 \times 10^{-6}$ m/s after 4000 s. Measured: within $1.7 \times 10^{-11}$ m of 5.200, 18.073, 36.443, 50.798 and 85.262 m. `test_idm_refuses`: bad input is refused.
 
 ## S05 — Small deviations decay at two rates
 
@@ -44,4 +44,4 @@ so it is a combination of $e^{-r_1 t}$ and $e^{-r_2 t}$ with $r_{1,2} = g/2 \mp 
 
 **Code.** `idm_decay` in `src/idm.c` returns the two rates, or the damping $g/2$ and the frequency.
 
-**Check.** `test_idm_decay`: at 1, 5, 15 and 30 m/s the rates agree with $w$ and a central difference of the acceleration to $1 \times 10^{-7}$ relative, and the integrated deviation of 1 mm follows the linear solution within $1 \times 10^{-3}$ of its start at each of 60 seconds.
+**Check.** `test_idm_decay`: at 1, 5, 15 and 30 m/s the rates agree with $w$ and a central difference of the acceleration to $1 \times 10^{-7}$ relative, and the integrated deviation of 1 mm follows the linear solution within $1 \times 10^{-3}$ of its start at each of 60 seconds. Measured: damping 0.4163 and 0.2821 1/s with oscillation at 1 and 5 m/s, rates 0.2177 and 0.2422 1/s at 15 m/s, 0.0319 and 0.1844 1/s at 30 m/s; the deviation within $8.9 \times 10^{-5}$.
