@@ -14,5 +14,6 @@ const char *fig_path(const char *name);
 int figs_idm(void);
 int figs_signal(void);
 int figs_channel(void);
+int figs_jump(void);
 
 #endif

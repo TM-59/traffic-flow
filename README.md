@@ -45,6 +45,12 @@ A river runs at the depth where friction balances the slope. `normal_depth` solv
 
 ![Depth behind a dam](docs/theory/figures/backwater.svg)
 
+### Hydraulic jump
+
+Fast shallow water turns into slow deep water in a jump. `conjugate_depth` finds the depth behind it from the balance of momentum alone ([src/jump.c](src/jump.c), theory in [docs/theory/05-hydraulic-jump.md](docs/theory/05-hydraulic-jump.md)); for 1000 jumps it agrees with the Bélanger equation $y_2/y_1 = \frac{1}{2}(\sqrt{1 + 8\,\mathrm{Fr}^2} - 1)$ within 2 × 10⁻¹⁵, and the lost energy with $(y_2 - y_1)^3 / (4 y_1 y_2)$. At a Froude number of 5.5 the jump destroys 53 % of the specific energy.
+
+![Energy lost in a hydraulic jump](docs/theory/figures/jump-loss.svg)
+
 ## Running
 
 ```sh
@@ -59,7 +65,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Civil and traffic engineering: Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 

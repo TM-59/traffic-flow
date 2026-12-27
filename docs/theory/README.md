@@ -13,6 +13,7 @@ Why the models are correct, from the repository alone: every law and formula the
 2. [Car following: the intelligent driver model](02-car-following.md) — the gap at which cars of equal speed follow each other, and how a small deviation from it decays
 3. [Signal timing and Webster's cycle length](03-signal-timing.md) — the delay of even arrivals at a red light, and the cycle length of least delay
 4. [Open-channel flow and Manning's equation](04-open-channel.md) — the depth at which friction balances the slope, and how far a dam is felt upstream
+5. [The hydraulic jump](05-hydraulic-jump.md) — how deep the water is behind a jump, and how much energy the jump destroys
 
 ## How the pieces depend on each other
 
@@ -25,6 +26,8 @@ flowchart TD
     S03 --> S06["S06 uniform delay C (1 - g/C)^2 / (2 (1 - q/s))"]
     S06 --> S07["S07 Webster: least delay near C0 = (1.5 L + 5) / (1 - Y)"]
     S08["S08 Manning: one normal depth for every flow"] --> S09["S09 backwater: dy/dx = (S - Sf) / (1 - Fr^2)"]
+    S10["S10 Belanger: y2 / y1 = (sqrt(1 + 8 Fr^2) - 1) / 2"] --> S11["S11 energy lost: (y2 - y1)^3 / (4 y1 y2)"]
+    S09 -.->|"ends where Fr reaches 1"| S10
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -40,6 +43,8 @@ flowchart TD
 | S07 | The delay of random arrivals is least near $C_0 = (1.5 L + 5) / (1 - Y)$, and flat around it | [3](03-signal-timing.md) | `figures/webster.svg` | `src/signal.c#webster_cycle`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_webster_cycle` |
 | S08 | Uniform flow carries $Q = \frac{1}{n} A (A/P)^{2/3} \sqrt S$, which fixes one normal depth | [4](04-open-channel.md) | `figures/channel-depth.svg` | `src/channel.c#manning_flow`, `src/channel.c#normal_depth` | `tests/test_channel.c#test_normal_depth` |
 | S09 | The depth follows $dy/dx = (S - S_f) / (1 - \mathrm{Fr}^2)$ and decays to the normal one over the length $\ell$ upstream | [4](04-open-channel.md) | `figures/backwater.svg` | `src/channel.c#depth_upstream`, `src/channel.c#froude_number` | `tests/test_channel.c#test_backwater_decay`, `tests/test_channel.c#test_backwater_distance` |
+| S10 | Behind a jump $y_2 / y_1 = \frac{1}{2} (\sqrt{1 + 8\, \mathrm{Fr}_1^2} - 1)$ | [5](05-hydraulic-jump.md) | `figures/jump-momentum.svg` | `src/jump.c#conjugate_depth`, `src/jump.c#momentum_function`, `src/jump.c#belanger_ratio` | `tests/test_jump.c#test_conjugate_depth` |
+| S11 | The jump loses the specific energy $(y_2 - y_1)^3 / (4 y_1 y_2)$ | [5](05-hydraulic-jump.md) | `figures/jump-loss.svg` | `src/jump.c#specific_energy` | `tests/test_jump.c#test_energy_loss` |
 
 ## Checks and tolerances
 
@@ -65,6 +70,9 @@ The 1 % bound on the shock speed is the one set in the Issue. The fitted speed i
 | `test_backwater_decay` | random channels with $\mathrm{Fr} < 0.8$: the decay of a difference of $10^{-6} y_n$ over $\ell$ against $1/e$ | 10⁻⁴ relative; at least 200 channels |
 | `test_backwater_distance` | two dams: the integral of $(1 - \mathrm{Fr}^2) / (S - S_f)$ between the depths at 0 and 3 km against 3 km | 10⁻⁶ relative |
 | `test_channel_refuses` | channels without width, slope or roughness, no flow, supercritical flow return NaN | exact |
+| `test_conjugate_depth` | 1000 jumps, Froude numbers 1.1 to 20: the root of the momentum function against the equation; the force on the water against its change of momentum; the conjugate of the conjugate | 10⁻¹² relative; 10⁻¹¹ |
+| `test_energy_loss` | the same: the difference of the specific energies against $(y_2 - y_1)^3 / (4 y_1 y_2)$, and its sign; $\mathrm{Fr} = 3$ by hand | 10⁻¹² of $E_1$; rounding |
+| `test_jump_refuses` | no flow or depth returns NaN; no jump at the critical depth | exact; 10⁻⁶ |
 
 ## Public functions that state no law
 
