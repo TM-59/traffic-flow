@@ -10,6 +10,7 @@ Why the models are correct, from the repository alone: every law and formula the
 ## Pages
 
 1. [The LWR traffic flow model](01-lwr.md) — the Greenshields fundamental diagram, shock waves at the back of a queue and the fan of a queue discharging at a green light
+2. [Car following: the intelligent driver model](02-car-following.md) — the gap at which cars of equal speed follow each other, and how a small deviation from it decays
 
 ## How the pieces depend on each other
 
@@ -17,6 +18,8 @@ Why the models are correct, from the repository alone: every law and formula the
 flowchart TD
     S01["S01 Greenshields: q = vf k (1 - k/kj), capacity vf kj / 4 at kj / 2"] --> S02["S02 shock speed: s = (q2 - q1) / (k2 - k1)"]
     S01 --> S03["S03 rarefaction fan: k = (kj/2)(1 - x/(vf t))"]
+    S01 --> S04["S04 car following: equilibrium gap (s0 + vT) / sqrt(1 - (v / v0)^delta)"]
+    S04 --> S05["S05 small deviations decay at two rates"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -26,6 +29,8 @@ flowchart TD
 | S01 | With the Greenshields relation $v = v_f (1 - k / k_j)$ the flow is $q(k) = v_f k (1 - k / k_j)$, zero at $k = 0$ and $k = k_j$, with the capacity $q_\text{max} = v_f k_j / 4$ at the critical density $k_c = k_j / 2$; a disturbance travels at the wave speed $q'(k) = v_f (1 - 2k / k_j)$; a uniform road stays uniform and carries $q(k)$ | [1](01-lwr.md) | `figures/fundamental.svg` | `src/lwr.c#greenshields_flow`, `src/lwr.c#greenshields_wave` | `tests/test_lwr.c#test_fundamental_diagram` |
 | S02 | Where a lighter upstream density $k_1$ meets a heavier downstream density $k_2 > k_1$, the density jumps at a shock that moves at $s = (q_2 - q_1) / (k_2 - k_1)$, which for Greenshields is $v_f (1 - (k_1 + k_2) / k_j)$; the number of vehicles changes only by what crosses the ends of the road | [1](01-lwr.md) | `figures/shock.svg` | `src/lwr.c#lwr_godunov`, `src/lwr.c#godunov_flux` | `tests/test_lwr.c#test_shock_speed`, `tests/test_lwr.c#test_rejects_bad_input` |
 | S03 | Where a heavier upstream density meets a lighter downstream one, the density spreads in a fan of characteristics; for a queue at jam density released at $x_0$ at $t = 0$ (a light turning green), $k = (k_j / 2)(1 - (x - x_0) / (v_f t))$ for $\lvert x - x_0 \rvert < v_f t$, and no shock forms | [1](01-lwr.md) | `figures/fan.svg` | `src/lwr.c#lwr_godunov`, `src/lwr.c#godunov_flux` | `tests/test_lwr.c#test_rarefaction_fan` |
+| S04 | $\dot v = a[1 - (v / v_0)^\delta - (s^* / s)^2]$ settles behind a leader of constant speed at the gap $s_e = (s_0 + vT) / \sqrt{1 - (v / v_0)^\delta}$ | [2](02-car-following.md) | `figures/idm-gaps.svg` | `src/idm.c#idm_acceleration`, `src/idm.c#idm_equilibrium_gap`, `src/idm.c#idm_platoon` | `tests/test_idm.c#test_idm_acceleration`, `tests/test_idm.c#test_idm_reaches_equilibrium` |
+| S05 | A small deviation of the gap obeys $\ddot y + g \dot y + w y = 0$ with $g, w > 0$ from the partial derivatives of the acceleration | [2](02-car-following.md) | `figures/idm-decay.svg` | `src/idm.c#idm_decay` | `tests/test_idm.c#test_idm_decay` |
 
 ## Checks and tolerances
 
@@ -39,6 +44,10 @@ The road is 20 km long and divided into $n$ equal cells; the simulation steps wi
 | `test_rejects_bad_input` | `lwr_godunov` with no cell, a zero cell length, a negative time, a Courant number of 0 and of 1.5, a zero free-flow speed, a NaN jam density, a density below 0 and above $k_j$ in one cell and no density array returns $-1$ (10 bad calls), while a good run is solved | exact |
 
 The 1 % bound on the shock speed is the one set in the Issue. The fitted speed is an average over a shock that travels between 3.0 and 6.0 km during the fitted times, that is between 60 and 480 cells; the shock profile of a first-order scheme spreads over a few cells but keeps its shape, so its crossing position moves at the shock speed up to a bounded offset, and a fit over this distance is expected to be far inside 1 %. A frozen step, the result of a scheme that admits a stationary expansion shock, would leave an $L^1$ difference of 25 % in the fan test, far outside its 1 % bound.
+| `test_idm_acceleration` | 10000 random drivers and situations: the acceleration against the formula; the acceleration at the equilibrium gap against 0 | 10⁻¹² relative |
+| `test_idm_reaches_equilibrium` | ten cars from random gaps and speeds behind a leader at 2, 10, 20, 25, 30 m/s, 4000 s in steps of 0.05 s: gaps and speeds against $s_e$ and the speed of the leader | 10⁻⁶ m; 10⁻⁶ m/s |
+| `test_idm_decay` | 1, 5, 15, 30 m/s: the rates against $w$ and a central difference of the acceleration; a deviation of 1 mm against the linear solution at 60 times | 10⁻⁷ relative; 10⁻³ of its start |
+| `test_idm_refuses` | bad drivers, gaps, speeds and steps return NaN or $-1$ | exact |
 
 ## Public functions that state no law
 

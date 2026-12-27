@@ -27,6 +27,12 @@ What `make test` compares with theory (measured on the current code; $v_f$ = 100
 | Queue released at a green light: $L^1$ difference from the fan | 4.1 × 10⁻³, 2.3 × 10⁻³, 1.3 × 10⁻³ on 400, 800, 1600 cells | $(k_j / 2)(1 - (x - x_0) / (v_f t))$ | 1 %, shrinking |
 | Bad input | 10 of 10 refused, 1 of 1 good run solved | refused | exact |
 
+### Car following
+
+In the intelligent driver model every car looks at the one in front and accelerates or brakes. Behind a leader of constant speed $v$ it settles at the gap $(s_0 + vT) / \sqrt{1 - (v / v_0)^\delta}$, and a small deviation from it decays at two rates that follow from the same equation. `idm_platoon` integrates the cars ([src/idm.c](src/idm.c), theory in [docs/theory/02-car-following.md](docs/theory/02-car-following.md)): ten cars with random gaps end within 1.7 × 10⁻¹¹ m of the closed form at five speeds (tolerance 10⁻⁶ m), and small deviations follow the linear theory within 8.9 × 10⁻⁵ of their start (tolerance 10⁻³).
+
+![Gaps of five cars settling at the equilibrium gap](docs/theory/figures/idm-gaps.svg)
+
 ## Running
 
 ```sh
@@ -41,7 +47,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Civil and traffic engineering: Car-following model, Signal timing and Webster's formula, Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Signal timing and Webster's formula, Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 
