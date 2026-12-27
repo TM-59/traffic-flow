@@ -45,3 +45,16 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | jump-loss.svg | Froude number 7.5 | depth ratio 10.1184, 64.32 % of the specific energy lost |
 | jump-loss.svg | Froude number 8.5 | depth ratio 11.5312, 68.21 % of the specific energy lost |
 | jump-loss.svg | Froude number 9.5 | depth ratio 12.9443, 71.35 % of the specific energy lost |
+| flood-routing.svg | K = 12 h, x = 0.0 | peak 88.02 m3/s after 38.2 h; inflow peak 100 m3/s after 24 h |
+| flood-routing.svg | K = 12 h, x = 0.2 | peak 91.69 m3/s after 37.9 h; inflow peak 100 m3/s after 24 h |
+| flood-routing.svg | K = 12 h, x = 0.5 | peak 98.32 m3/s after 36.2 h; inflow peak 100 m3/s after 24 h |
+| flood-gain.svg | omega K = 0.5, x = 0.2 | factor 0.93311, amplitude of the routed sine 0.93311 |
+| flood-gain.svg | omega K = 1.5, x = 0.2 | factor 0.66837, amplitude of the routed sine 0.66837 |
+| flood-gain.svg | omega K = 2.5, x = 0.2 | factor 0.50000, amplitude of the routed sine 0.49999 |
+| flood-gain.svg | omega K = 3.5, x = 0.2 | factor 0.41055, amplitude of the routed sine 0.41055 |
+| flood-gain.svg | omega K = 4.5, x = 0.2 | factor 0.36008, amplitude of the routed sine 0.36007 |
+| flood-gain.svg | omega K = 5.5, x = 0.2 | factor 0.32946, amplitude of the routed sine 0.32946 |
+| flood-gain.svg | omega K = 6.5, x = 0.2 | factor 0.30973, amplitude of the routed sine 0.30973 |
+| flood-gain.svg | omega K = 7.5, x = 0.2 | factor 0.29637, amplitude of the routed sine 0.29637 |
+| flood-gain.svg | omega K = 8.5, x = 0.2 | factor 0.28696, amplitude of the routed sine 0.28696 |
+| flood-gain.svg | omega K = 9.5, x = 0.2 | factor 0.28010, amplitude of the routed sine 0.28010 |

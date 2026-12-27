@@ -51,6 +51,12 @@ Fast shallow water turns into slow deep water in a jump. `conjugate_depth` finds
 
 ![Energy lost in a hydraulic jump](docs/theory/figures/jump-loss.svg)
 
+### Flood routing
+
+A flood arrives lower and later at the end of a river reach. `muskingum_route` computes the outflow from two numbers, the travel time $K$ and a weight $x$ ([src/muskingum.c](src/muskingum.c), theory in [docs/theory/06-flood-routing.md](docs/theory/06-flood-routing.md)). For five reaches the reduction of the peak agrees with the exact solution of the storage equation within 2 × 10⁻⁵, and for sine-shaped inflows the amplitude with the frequency response of the method within 3 × 10⁻¹⁴.
+
+![Inflow and outflow of a flood](docs/theory/figures/flood-routing.svg)
+
 ## Running
 
 ```sh
@@ -65,7 +71,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Civil and traffic engineering: Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 

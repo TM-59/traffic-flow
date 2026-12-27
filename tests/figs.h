@@ -15,5 +15,6 @@ int figs_idm(void);
 int figs_signal(void);
 int figs_channel(void);
 int figs_jump(void);
+int figs_muskingum(void);
 
 #endif
