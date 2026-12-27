@@ -172,6 +172,6 @@ int main(int argc, char **argv)
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); do not "
                     "edit by hand.\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int rc = fundamental() | shock() | fan() | figs_idm() | figs_signal();
+    int rc = fundamental() | shock() | fan() | figs_idm() | figs_signal() | figs_channel();
     return (fclose(values) == 0 && rc == 0) ? 0 : 1;
 }

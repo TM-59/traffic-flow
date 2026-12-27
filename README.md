@@ -39,6 +39,12 @@ A red light delays even arrivals by $C (1 - g/C)^2 / (2 (1 - q/s))$ on average; 
 
 ![Delay of an intersection against the cycle length](docs/theory/figures/webster.svg)
 
+### Open-channel flow
+
+A river runs at the depth where friction balances the slope. `normal_depth` solves Manning's equation $Q = \frac{1}{n} A (A/P)^{2/3} \sqrt S$ for that depth, and `depth_upstream` follows the water surface behind a dam back to it ([src/channel.c](src/channel.c), theory in [docs/theory/04-open-channel.md](docs/theory/04-open-channel.md)). The computed depths return the flow within 2 × 10⁻¹⁵ for 500 random channels and match the closed form of triangular ones.
+
+![Depth behind a dam](docs/theory/figures/backwater.svg)
+
 ## Running
 
 ```sh
@@ -53,7 +59,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Civil and traffic engineering: Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 

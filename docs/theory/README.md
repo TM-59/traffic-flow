@@ -12,6 +12,7 @@ Why the models are correct, from the repository alone: every law and formula the
 1. [The LWR traffic flow model](01-lwr.md) — the Greenshields fundamental diagram, shock waves at the back of a queue and the fan of a queue discharging at a green light
 2. [Car following: the intelligent driver model](02-car-following.md) — the gap at which cars of equal speed follow each other, and how a small deviation from it decays
 3. [Signal timing and Webster's cycle length](03-signal-timing.md) — the delay of even arrivals at a red light, and the cycle length of least delay
+4. [Open-channel flow and Manning's equation](04-open-channel.md) — the depth at which friction balances the slope, and how far a dam is felt upstream
 
 ## How the pieces depend on each other
 
@@ -23,6 +24,7 @@ flowchart TD
     S04 --> S05["S05 small deviations decay at two rates"]
     S03 --> S06["S06 uniform delay C (1 - g/C)^2 / (2 (1 - q/s))"]
     S06 --> S07["S07 Webster: least delay near C0 = (1.5 L + 5) / (1 - Y)"]
+    S08["S08 Manning: one normal depth for every flow"] --> S09["S09 backwater: dy/dx = (S - Sf) / (1 - Fr^2)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -36,6 +38,8 @@ flowchart TD
 | S05 | A small deviation of the gap obeys $\ddot y + g \dot y + w y = 0$ with $g, w > 0$ from the partial derivatives of the acceleration | [2](02-car-following.md) | `figures/idm-decay.svg` | `src/idm.c#idm_decay` | `tests/test_idm.c#test_idm_decay` |
 | S06 | Even arrivals of flow $q$ at a signal of cycle $C$, green $g$ and saturation flow $s$ are delayed by $C (1 - g / C)^2 / (2 (1 - q / s))$ on average when the green clears the queue | [3](03-signal-timing.md) | `figures/signal-delay.svg` | `src/signal.c#uniform_delay`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_uniform_delay`, `tests/test_signal.c#test_always_green` |
 | S07 | The delay of random arrivals is least near $C_0 = (1.5 L + 5) / (1 - Y)$, and flat around it | [3](03-signal-timing.md) | `figures/webster.svg` | `src/signal.c#webster_cycle`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_webster_cycle` |
+| S08 | Uniform flow carries $Q = \frac{1}{n} A (A/P)^{2/3} \sqrt S$, which fixes one normal depth | [4](04-open-channel.md) | `figures/channel-depth.svg` | `src/channel.c#manning_flow`, `src/channel.c#normal_depth` | `tests/test_channel.c#test_normal_depth` |
+| S09 | The depth follows $dy/dx = (S - S_f) / (1 - \mathrm{Fr}^2)$ and decays to the normal one over the length $\ell$ upstream | [4](04-open-channel.md) | `figures/backwater.svg` | `src/channel.c#depth_upstream`, `src/channel.c#froude_number` | `tests/test_channel.c#test_backwater_decay`, `tests/test_channel.c#test_backwater_distance` |
 
 ## Checks and tolerances
 
@@ -57,6 +61,10 @@ The 1 % bound on the shock speed is the one set in the Issue. The fitted speed i
 | `test_always_green` | random arrivals, no red, $x = 0.3, 0.6, 0.8$, 4 × 10⁶ vehicles: the mean delay against the M/D/1 wait $x / (2s(1 - x))$ | 2 % |
 | `test_webster_cycle` | five intersections, cycles from $C_0 / 2$ to $2 C_0$ in steps of $C_0 / 20$, 200000 vehicles per approach: the cycle of least delay; the delay at $C_0$ over the least; `webster_cycle` against the formula | $0.6\,C_0$ to $1.5\,C_0$; at most 10 % more; 10⁻¹² relative |
 | `test_signal_refuses` | greens, flows, cycles and counts outside their range return NaN | exact |
+| `test_normal_depth` | 500 random channels: the flow at the computed depth against the given one; 500 triangular and 500 very wide ones against their closed forms | 10⁻¹² relative; 10⁻⁵ for the wide ones |
+| `test_backwater_decay` | random channels with $\mathrm{Fr} < 0.8$: the decay of a difference of $10^{-6} y_n$ over $\ell$ against $1/e$ | 10⁻⁴ relative; at least 200 channels |
+| `test_backwater_distance` | two dams: the integral of $(1 - \mathrm{Fr}^2) / (S - S_f)$ between the depths at 0 and 3 km against 3 km | 10⁻⁶ relative |
+| `test_channel_refuses` | channels without width, slope or roughness, no flow, supercritical flow return NaN | exact |
 
 ## Public functions that state no law
 

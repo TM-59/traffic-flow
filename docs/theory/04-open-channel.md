@@ -26,7 +26,7 @@ and for a very wide one, with the flow $q$ per unit of width, $y_n = (qn / \sqrt
 
 **Code.** `manning_flow` and, by bisection, `normal_depth` in `src/channel.c`.
 
-**Check.** `test_normal_depth`: for 500 random channels (0.5 to 50 m wide, $z$ up to 3, depths from 3 cm to 16 m) the flow at the computed depth, evaluated in the test, is the given one, and the depth is the one the flow was made from, to $1 \times 10^{-12}$ relative; 500 triangular sections agree with the closed form to $1 \times 10^{-12}$, and rectangular ones $10^8$ m wide with the wide-channel formula to $1 \times 10^{-5}$. `test_channel_refuses`: bad input is refused.
+**Check.** `test_normal_depth`: for 500 random channels (0.5 to 50 m wide, $z$ up to 3, depths from 3 cm to 16 m) the flow at the computed depth, evaluated in the test, is the given one, and the depth is the one the flow was made from, to $1 \times 10^{-12}$ relative; 500 triangular sections agree with the closed form to $1 \times 10^{-12}$, and rectangular ones $10^8$ m wide with the wide-channel formula to $1 \times 10^{-5}$. `test_channel_refuses`: bad input is refused. Measured: within $2 \times 10^{-15}$, and the wide channels within $1.3 \times 10^{-6}$.
 
 ## S09 — Backwater
 
@@ -46,8 +46,8 @@ with everything evaluated at $y_n$.
 
 **Assumptions and where they break.** The depth changes so gradually that the pressure is hydrostatic, and the friction is that of uniform flow at the same depth. At $\mathrm{Fr} = 1$ the equation has no solution; supercritical flow meets subcritical flow in a hydraulic jump instead.
 
-**Derivation outline.** The total head $x$-derivative is $-S_f$. Head is bed level plus $E = y + Q^2/(2gA^2)$, and $dE/dy = 1 - Q^2T/(gA^3)$, which gives the equation. Near $y_n$, $S_f = S(K_n/K)^2$ with $K \propto A^{5/3} P^{-2/3}$, so $dS_f/dy = -2S\,K'/K$ with $K'/K = 5T/(3A) - 2P'/(3P)$ and $P' = 2\sqrt{1 + z^2}$. The linear equation for the difference has the length $\ell$.
+**Derivation outline.** Friction lowers the total head by $S_f$ per unit of length. The head is the bed level plus $E = y + Q^2/(2gA^2)$, and $dE/dy = 1 - Q^2T/(gA^3)$, which gives the equation. Near $y_n$, $S_f = S(K_n/K)^2$ with $K \propto A^{5/3} P^{-2/3}$, so $dS_f/dy = -2S\,K'/K$ with $K'/K = 5T/(3A) - 2P'/(3P)$ and $P' = 2\sqrt{1 + z^2}$. The linear equation for the difference has the length $\ell$.
 
 **Code.** `depth_upstream` in `src/channel.c` integrates the equation by fourth-order Runge-Kutta steps.
 
-**Check.** `test_backwater_decay`: in at least 200 random channels with $\mathrm{Fr} < 0.8$ a difference of $10^{-6} y_n$ is reduced by $e$ over $\ell$ to $1 \times 10^{-4}$ relative. `test_backwater_distance`: from a dam with 1.5 and 3 times the normal depth, the depth 3 km upstream is such that $\int (1 - \mathrm{Fr}^2)/(S - S_f)\, dy$, evaluated by Simpson's rule, returns the 3 km to $1 \times 10^{-6}$ relative.
+**Check.** `test_backwater_decay`: in at least 200 random channels with $\mathrm{Fr} < 0.8$ a difference of $10^{-6} y_n$ is reduced by $e$ over $\ell$ to $1 \times 10^{-4}$ relative. `test_backwater_distance`: from a dam with 1.5 and 3 times the normal depth, the depth 3 km upstream is such that $\int (1 - \mathrm{Fr}^2)/(S - S_f)\, dy$, evaluated by Simpson's rule, returns the 3 km to $1 \times 10^{-6}$ relative. Measured: 451 channels within $6 \times 10^{-6}$; the distances within $7 \times 10^{-8}$.
