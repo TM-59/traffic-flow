@@ -11,6 +11,7 @@ Why the models are correct, from the repository alone: every law and formula the
 
 1. [The LWR traffic flow model](01-lwr.md) — the Greenshields fundamental diagram, shock waves at the back of a queue and the fan of a queue discharging at a green light
 2. [Car following: the intelligent driver model](02-car-following.md) — the gap at which cars of equal speed follow each other, and how a small deviation from it decays
+3. [Signal timing and Webster's cycle length](03-signal-timing.md) — the delay of even arrivals at a red light, and the cycle length of least delay
 
 ## How the pieces depend on each other
 
@@ -20,6 +21,8 @@ flowchart TD
     S01 --> S03["S03 rarefaction fan: k = (kj/2)(1 - x/(vf t))"]
     S01 --> S04["S04 car following: equilibrium gap (s0 + vT) / sqrt(1 - (v / v0)^delta)"]
     S04 --> S05["S05 small deviations decay at two rates"]
+    S03 --> S06["S06 uniform delay C (1 - g/C)^2 / (2 (1 - q/s))"]
+    S06 --> S07["S07 Webster: least delay near C0 = (1.5 L + 5) / (1 - Y)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -31,6 +34,8 @@ flowchart TD
 | S03 | Where a heavier upstream density meets a lighter downstream one, the density spreads in a fan of characteristics; for a queue at jam density released at $x_0$ at $t = 0$ (a light turning green), $k = (k_j / 2)(1 - (x - x_0) / (v_f t))$ for $\lvert x - x_0 \rvert < v_f t$, and no shock forms | [1](01-lwr.md) | `figures/fan.svg` | `src/lwr.c#lwr_godunov`, `src/lwr.c#godunov_flux` | `tests/test_lwr.c#test_rarefaction_fan` |
 | S04 | $\dot v = a[1 - (v / v_0)^\delta - (s^* / s)^2]$ settles behind a leader of constant speed at the gap $s_e = (s_0 + vT) / \sqrt{1 - (v / v_0)^\delta}$ | [2](02-car-following.md) | `figures/idm-gaps.svg` | `src/idm.c#idm_acceleration`, `src/idm.c#idm_equilibrium_gap`, `src/idm.c#idm_platoon` | `tests/test_idm.c#test_idm_acceleration`, `tests/test_idm.c#test_idm_reaches_equilibrium` |
 | S05 | A small deviation of the gap obeys $\ddot y + g \dot y + w y = 0$ with $g, w > 0$ from the partial derivatives of the acceleration | [2](02-car-following.md) | `figures/idm-decay.svg` | `src/idm.c#idm_decay` | `tests/test_idm.c#test_idm_decay` |
+| S06 | Even arrivals of flow $q$ at a signal of cycle $C$, green $g$ and saturation flow $s$ are delayed by $C (1 - g / C)^2 / (2 (1 - q / s))$ on average when the green clears the queue | [3](03-signal-timing.md) | `figures/signal-delay.svg` | `src/signal.c#uniform_delay`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_uniform_delay`, `tests/test_signal.c#test_always_green` |
+| S07 | The delay of random arrivals is least near $C_0 = (1.5 L + 5) / (1 - Y)$, and flat around it | [3](03-signal-timing.md) | `figures/webster.svg` | `src/signal.c#webster_cycle`, `src/signal.c#signal_delay` | `tests/test_signal.c#test_webster_cycle` |
 
 ## Checks and tolerances
 
@@ -48,6 +53,10 @@ The 1 % bound on the shock speed is the one set in the Issue. The fitted speed i
 | `test_idm_reaches_equilibrium` | ten cars from random gaps and speeds behind a leader at 2, 10, 20, 25, 30 m/s, 4000 s in steps of 0.05 s: gaps and speeds against $s_e$ and the speed of the leader | 10⁻⁶ m; 10⁻⁶ m/s |
 | `test_idm_decay` | 1, 5, 15, 30 m/s: the rates against $w$ and a central difference of the acceleration; a deviation of 1 mm against the linear solution at 60 times | 10⁻⁷ relative; 10⁻³ of its start |
 | `test_idm_refuses` | bad drivers, gaps, speeds and steps return NaN or $-1$ | exact |
+| `test_uniform_delay` | 200 random signals over 50 cycles of even arrivals: `uniform_delay` against $r^2 / (2C(1 - q/s))$; the simulated mean delay against it | 10⁻¹² relative; 0.05 s |
+| `test_always_green` | random arrivals, no red, $x = 0.3, 0.6, 0.8$, 4 × 10⁶ vehicles: the mean delay against the M/D/1 wait $x / (2s(1 - x))$ | 2 % |
+| `test_webster_cycle` | five intersections, cycles from $C_0 / 2$ to $2 C_0$ in steps of $C_0 / 20$, 200000 vehicles per approach: the cycle of least delay; the delay at $C_0$ over the least; `webster_cycle` against the formula | $0.6\,C_0$ to $1.5\,C_0$; at most 10 % more; 10⁻¹² relative |
+| `test_signal_refuses` | greens, flows, cycles and counts outside their range return NaN | exact |
 
 ## Public functions that state no law
 

@@ -33,11 +33,17 @@ In the intelligent driver model every car looks at the one in front and accelera
 
 ![Gaps of five cars settling at the equilibrium gap](docs/theory/figures/idm-gaps.svg)
 
+### Signal timing
+
+A red light delays even arrivals by $C (1 - g/C)^2 / (2 (1 - q/s))$ on average; random arrivals wait longer, the more so the closer the signal is to its capacity. Short cycles lose capacity and long ones make long reds, and Webster's formula $C_0 = (1.5L + 5) / (1 - Y)$ gives the cycle in between. `signal_delay` sends vehicles one by one through the signal ([src/signal.c](src/signal.c), theory in [docs/theory/03-signal-timing.md](docs/theory/03-signal-timing.md)): at five intersections the least delay lies at 0.95 to 1.05 $C_0$, and the delay at $C_0$ is at most 1.5 % above it.
+
+![Delay of an intersection against the cycle length](docs/theory/figures/webster.svg)
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (under a second)
+make test          # the models against theory (a few seconds)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -47,7 +53,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Civil and traffic engineering: Signal timing and Webster's formula, Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
+Civil and traffic engineering: Open-channel flow and Manning's equation, Hydraulic jump, Flood routing by the Muskingum method, Bearing capacity of shallow foundations, Earth pressure on retaining walls, Moment distribution for continuous beams.
 
 ## License
 

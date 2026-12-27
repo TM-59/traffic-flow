@@ -18,3 +18,16 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | idm-decay.svg | 5 m/s | damping and frequency 0.28209 and 0.25751 1/s; integrated deviation within 2.8e-05 of the linear theory |
 | idm-decay.svg | 15 m/s | rates 0.21771 and 0.24223 1/s; integrated deviation within 7.2e-06 of the linear theory |
 | idm-decay.svg | 30 m/s | rates 0.03193 and 0.18442 1/s; integrated deviation within 2.2e-06 of the linear theory |
+| signal-delay.svg | x = 0.10, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 7.895 s, even arrivals at 200 times the flow 7.946 s, random arrivals 8.984 s |
+| signal-delay.svg | x = 0.20, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 8.333 s, even arrivals at 200 times the flow 8.360 s, random arrivals 9.548 s |
+| signal-delay.svg | x = 0.30, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 8.824 s, even arrivals at 200 times the flow 8.842 s, random arrivals 10.178 s |
+| signal-delay.svg | x = 0.40, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 9.375 s, even arrivals at 200 times the flow 9.393 s, random arrivals 10.898 s |
+| signal-delay.svg | x = 0.50, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 10.000 s, even arrivals at 200 times the flow 10.015 s, random arrivals 11.747 s |
+| signal-delay.svg | x = 0.60, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 10.714 s, even arrivals at 200 times the flow 10.730 s, random arrivals 12.847 s |
+| signal-delay.svg | x = 0.70, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 11.538 s, even arrivals at 200 times the flow 11.551 s, random arrivals 14.543 s |
+| signal-delay.svg | x = 0.80, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 12.500 s, even arrivals at 200 times the flow 12.515 s, random arrivals 17.803 s |
+| signal-delay.svg | x = 0.90, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 13.636 s, even arrivals at 200 times the flow 13.652 s, random arrivals 27.589 s |
+| signal-delay.svg | x = 0.95, C = 60 s, g = 30 s, s = 0.5 /s | uniform delay 14.286 s, even arrivals at 200 times the flow 14.296 s, random arrivals 47.762 s |
+| webster.svg | Y = 0.5, L = 8 s | C0 = 34.0 s with a delay of 12.61 s; least 12.57 s at 37.2 s; shortest possible cycle 16.0 s |
+| webster.svg | Y = 0.6, L = 10 s | C0 = 50.0 s with a delay of 17.92 s; least 18.19 s at 51.6 s; shortest possible cycle 25.0 s |
+| webster.svg | Y = 0.7, L = 10 s | C0 = 66.7 s with a delay of 24.49 s; least 24.39 s at 66.4 s; shortest possible cycle 33.3 s |
