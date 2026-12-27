@@ -5,7 +5,7 @@ Why the models are correct, from the repository alone: every law and formula the
 - Conventions: traffic units; $x$ is the position along a road in km, increasing in the direction of travel, $t$ the time in h, $k(x, t)$ the density in vehicles per km, $q$ the flow in vehicles per h and $v = q / k$ the speed in km/h. "Upstream" is smaller $x$. The test road has a free-flow speed $v_f = 100$ km/h and a jam density $k_j = 120$ veh/km.
 - The reference values are the closed forms of the LWR theory, written out in the tests independently of `src/lwr.c`.
 - Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
-- `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
+- `make theory-check` fails when a statement has no figure, a link or figure is broken, a legend covers data, a referenced function or test no longer exists, or a public function is missing from the tables below.
 
 ## Pages
 
